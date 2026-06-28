@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proxima — Product Analytics</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">PX</div>
+      <div>
+        <div class="logo-name">PROXIMA</div>
+        <div class="logo-tag">Analytics Platform</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active" data-page="dashboard"><span class="dot"></span>Dashboard</div>
+      <div class="nav-item" data-page="realtime"><span class="dot"></span>Real-time</div>
+      <div class="nav-section">Product</div>
+      <div class="nav-item" data-page="events"><span class="dot"></span>Events <span class="nav-badge">NEW</span></div>
+      <div class="nav-item" data-page="funnels"><span class="dot"></span>Funnels</div>
+      <div class="nav-item" data-page="retention"><span class="dot"></span>Retention</div>
+      <div class="nav-item" data-page="paths"><span class="dot"></span>Paths</div>
+      <div class="nav-section">Users</div>
+      <div class="nav-item" data-page="segments"><span class="dot"></span>Segments</div>
+      <div class="nav-item" data-page="cohorts"><span class="dot"></span>Cohorts</div>
+      <div class="nav-item" data-page="profiles"><span class="dot"></span>Profiles</div>
+      <div class="nav-section">Revenue</div>
+      <div class="nav-item" data-page="mrr"><span class="dot"></span>MRR / ARR</div>
+      <div class="nav-item" data-page="churn"><span class="dot"></span>Churn</div>
+      <div class="nav-section">AI</div>
+      <div class="nav-item" data-page="insights"><span class="dot"></span>Insights</div>
+      <div class="nav-item" data-page="forecasts"><span class="dot"></span>Forecasts</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="avatar">RS</div>
+        <div class="user-info">
+          <div class="user-name">Raghav Sharma</div>
+          <div class="user-role">Admin · Pro Plan</div>
+        </div>
+        <div class="settings-icon">⚙</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Product Analytics</div>
+        <div class="page-sub">Last updated <span id="lastUpdated">just now</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="live-indicator">
+          <div class="dot-live"></div>
+          <span>LIVE</span>
+        </div>
+        <div class="tab-group">
+          <div class="tab active" data-range="7">7D</div>
+          <div class="tab" data-range="30">30D</div>
+          <div class="tab" data-range="90">90D</div>
+          <div class="tab" data-range="365">YTD</div>
+        </div>
+        <button class="btn" id="exportBtn">↓ Export</button>
+        <button class="btn btn-primary" id="reportBtn">+ New Report</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="kpi-grid">
+        <div class="kpi k1">
+          <div class="kpi-label">Monthly Active Users</div>
+          <div class="kpi-value" id="kpiMAU">24,817</div>
+          <div class="kpi-sub">
+            <span class="kpi-delta up" id="kpiMAUDelta">▲ 12.4%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </div>
+        <div class="kpi k2">
+          <div class="kpi-label">Monthly Recurring Revenue</div>
+          <div class="kpi-value" id="kpiMRR">$84,320</div>
+          <div class="kpi-sub">
+            <span class="kpi-delta up" id="kpiMRRDelta">▲ 8.7%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </div>
+        <div class="kpi k3">
+          <div class="kpi-label">Avg Session Duration</div>
+          <div class="kpi-value" id="kpiSession">6m 42s</div>
+          <div class="kpi-sub">
+            <span class="kpi-delta down" id="kpiSessionDelta">▼ 2.1%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </div>
+        <div class="kpi k4">
+          <div class="kpi-label">Feature Adoption Rate</div>
+          <div class="kpi-value" id="kpiAdopt">67.3%</div>
+          <div class="kpi-sub">
+            <span class="kpi-delta up" id="kpiAdoptDelta">▲ 5.9%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-panel">
+        <div class="ai-header">
+          <div class="ai-badge">AI Insights</div>
+          <div class="ai-title">Automated pattern detection — last scan <span id="scanTime">4 min ago</span></div>
+          <div class="ai-refresh" id="refreshInsights">↺ Refresh</div>
+        </div>
+        <div class="ai-body" id="insightsBody"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Daily Active Users & Events</div>
+              <div class="panel-meta">Users · Events volume</div>
+            </div>
+            <div class="panel-action">Breakdown ↗</div>
+          </div>
+          <div style="position:relative;height:200px;">
+            <canvas id="dauChart"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Revenue Breakdown</div>
+              <div class="panel-meta">By plan tier</div>
+            </div>
+          </div>
+          <div style="position:relative;height:160px;">
+            <canvas id="revenueChart"></canvas>
+          </div>
+          <div class="revenue-legend" id="revLegend"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Conversion Funnel</div>
+              <div class="panel-meta">Visitor → Signup → Activated → Paid</div>
+            </div>
+            <div class="panel-action">Full report ↗</div>
+          </div>
+          <div id="funnelContainer"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Top Feature Usage</div>
+              <div class="panel-meta">% of active users engaging</div>
+            </div>
+          </div>
+          <div id="featureContainer"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:12px;">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Hourly Activity Heatmap</div>
+            <div class="panel-meta">Event density by hour of day (UTC) — darker = higher activity</div>
+          </div>
+          <div class="panel-action">By timezone ↗</div>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div class="heatmap-labels">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Recent User Activity</div>
+            <div class="panel-meta">Sorted by last seen · <span id="userCount">247</span> total users</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input class="search-input" id="searchInput" placeholder="Search users..." type="text"/>
+            <div class="filter-group" id="statusFilter">
+              <span class="filter-btn active" data-filter="all">All</span>
+              <span class="filter-btn" data-filter="active">Active</span>
+              <span class="filter-btn" data-filter="trial">Trial</span>
+              <span class="filter-btn" data-filter="new">New</span>
+              <span class="filter-btn" data-filter="churned">Churned</span>
+            </div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Plan</th>
+              <th>Last Seen</th>
+              <th>Sessions</th>
+              <th>Events</th>
+              <th>MRR</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+        <div class="table-footer">
+          <span id="tableCount">Showing 6 of 247 users</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" id="prevPage">← Prev</button>
+            <span id="pageInfo" style="font-size:10px;color:var(--text3);padding:5px 8px;">Page 1 of 42</span>
+            <button class="btn" id="nextPage">Next →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
